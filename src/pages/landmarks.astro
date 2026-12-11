@@ -11,12 +11,12 @@ import { landmarks } from '../data/landmarks.js';
     <div class="shell">
       <div class="page-intro reveal">
         <div>
-          <p class="eyebrow">Six places worth the pause</p>
+          <p class="eyebrow">Four places worth the pause</p>
           <h2 class="display-title" id="landmarks-heading" style="font-size:clamp(2.4rem,5vw,4rem);line-height:.98">A city is more than its map.</h2>
         </div>
-        <p>Four city landmarks and two nearby heritage stops make a gentle itinerary. Confirm opening hours with each site before setting out.</p>
+        <p>Explore four Bacolod landmarks, from downtown heritage to the Reclamation Area. Confirm opening hours with each site before setting out.</p>
       </div>
-      <div class="card-grid">
+      <div class="card-grid landmark-grid">
         {landmarks.map((item) => <LandmarkCard item={item} />)}
       </div>
     </div>

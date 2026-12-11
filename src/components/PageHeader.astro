@@ -3,12 +3,13 @@ interface Props {
   number: string;
   title: string;
   subtitle: string;
+  image?: string;
 }
 
-const { number, title, subtitle } = Astro.props;
+const { number, title, subtitle, image } = Astro.props;
 ---
 
-<section class="page-banner">
+<section class="page-banner" style={image ? `--banner-image: url('${image}')` : undefined}>
   <div class="shell banner-content">
     <span class="banner-index reveal">Bacolod field notes · {number}</span>
     <h1 class="display-title font-display reveal">{title}</h1>

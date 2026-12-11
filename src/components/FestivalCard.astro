@@ -6,8 +6,8 @@ interface Props {
     month: string;
     kind: string;
     description: string;
-    image: string;
-    imageAlt: string;
+    image?: string;
+    imageAlt?: string;
     visitorNote: string;
   };
 }
@@ -20,13 +20,13 @@ const { item } = Astro.props;
     <strong>{item.month}</strong>
     <span>{item.timing}</span>
   </div>
-  <div class="festival-copy">
+  <div class:list={['festival-copy', !item.image && 'festival-copy--text-only']}>
     <div>
       <span class="festival-kind">{item.kind}</span>
       <h2>{item.name}</h2>
       <p>{item.description}</p>
       <p class="festival-note">Visitor note: {item.visitorNote}</p>
     </div>
-    <img src={item.image} alt={item.imageAlt} loading="lazy" />
+    {item.image && <img src={item.image} alt={item.imageAlt ?? ''} loading="lazy" />}
   </div>
 </article>
